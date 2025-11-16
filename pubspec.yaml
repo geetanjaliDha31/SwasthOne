@@ -1,0 +1,36 @@
+name: swasthone
+description: SwasthyaOne App
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=2.18.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.2
+  http: ^0.13.5
+  provider: ^6.0.5
+  permission_handler: ^11.3.1
+  geolocator: ^9.0.2
+  flutter_sound: ^9.3.12
+  url_launcher: ^6.1.10
+  speech_to_text: ^7.3.0
+  intl: ^0.20.2
+  google_fonts: ^4.0.4
+  toastification: ^2.3.0
+  # flutter_tts: ^4.2.3
+  audio_waveforms: ^1.3.0
+  avatar_glow: ^3.0.1 
+  carousel_slider: ^5.1.1
+  lottie: ^3.0.0
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^2.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/
