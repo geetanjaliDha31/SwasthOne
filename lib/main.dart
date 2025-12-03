@@ -8,6 +8,7 @@ import 'package:swasthone/pages/history_page.dart';
 import 'package:swasthone/pages/home_page.dart';
 import 'package:swasthone/pages/profile_page.dart';
 import 'package:swasthone/pages/report_page.dart';
+import 'package:swasthone/pages/select_verification_method.dart';
 import 'package:swasthone/pages/voice_page.dart';
 // ... Import other pages as needed
 
@@ -28,7 +29,6 @@ class SwasthyaOne extends StatelessWidget {
           foregroundColor: Colors.white,
         ),
       ),
-      
       initialRoute: '/home',
       routes: {
         '/home': (_) => const HomePage(),
@@ -40,6 +40,7 @@ class SwasthyaOne extends StatelessWidget {
         '/filter-reports': (_) => const FilterPage(),
         '/history': (_) => const HistoryPage(),
         '/profile': (_) => const ProfilePage(),
+        '/verify': (_) => const SelectCredentialIssuerPage(),
       },
       debugShowCheckedModeBanner: false,
     );

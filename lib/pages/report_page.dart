@@ -248,7 +248,9 @@ class _ReportPageState extends State<ReportPage> {
 
         Navigator.pushAndRemoveUntil(
           context,
-          MaterialPageRoute(builder: (_) => HomePage()),
+          MaterialPageRoute(
+              builder: (_) => HomePage(
+                  )),
           (route) => false,
         );
       } else {

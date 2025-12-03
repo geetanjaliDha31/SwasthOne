@@ -13,7 +13,8 @@ class ProfilePage extends StatelessWidget {
       appBar: AppBar(
         title: Text(
           'Profile',
-          style: GoogleFonts.playfairDisplay(fontSize: 20, fontWeight: FontWeight.w600),
+          style: GoogleFonts.playfairDisplay(
+              fontSize: 20, fontWeight: FontWeight.w600),
         ),
         centerTitle: true,
       ),
@@ -35,7 +36,7 @@ class ProfilePage extends StatelessWidget {
                         color: Colors.white,
                       ),
                       backgroundColor: Colors.teal),
-                  title: const Text('Dr.Abc Xyz'),
+                  title: const Text('Dr.Demo User'),
                   subtitle: const Text('Reporter, Maharashtra'),
                   trailing: IconButton(
                       icon: Icon(Icons.edit, color: primaryColor),

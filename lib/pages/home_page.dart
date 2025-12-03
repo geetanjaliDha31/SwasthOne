@@ -1,21 +1,29 @@
+// ignore_for_file: prefer_const_constructors, prefer_const_literals_to_create_immutables
+
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:carousel_slider/carousel_slider.dart';
+import 'package:swasthone/constants/app_session.dart';
 import 'package:swasthone/constants/colors.dart';
 import 'package:swasthone/constants/drawer.dart';
 import 'package:swasthone/pages/alerts_page.dart';
 import 'package:swasthone/pages/analytics_page.dart';
 import 'package:swasthone/pages/report_page.dart';
+import 'package:swasthone/pages/select_verification_method.dart';
 import 'package:swasthone/pages/voice_page.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
+
   @override
   State<HomePage> createState() => _HomePageState();
 }
 
 class _HomePageState extends State<HomePage> {
   int _current = 0;
+  bool isVerified = false;
+  String registrationNo = '';
+  String councilName = '';
 
   final List<Map<String, dynamic>> sliderCards = [
     {
@@ -52,6 +60,7 @@ class _HomePageState extends State<HomePage> {
       fontSize: 20,
       letterSpacing: 0.5,
     );
+    final session = AppSession.instance;
 
     return Scaffold(
       backgroundColor: Colors.white,
@@ -67,7 +76,6 @@ class _HomePageState extends State<HomePage> {
         padding: const EdgeInsets.symmetric(horizontal: 18),
         children: [
           const SizedBox(height: 12),
-          // Carousel Slider
           CarouselSlider(
             items:
                 sliderCards.map((card) => _carouselFeatureCard(card)).toList(),
@@ -109,85 +117,100 @@ class _HomePageState extends State<HomePage> {
               },
             ),
           ),
+          const SizedBox(height: 16),
 
-          const SizedBox(height: 26),
-
-          // 2x2 "3D" Light Grey Action Grid
+          // Action grid
           Row(children: [
-            _action3DCard(
-              icon: Icons.add_box_rounded,
-              label: "New Report",
-              color: primaryColor,
-              onTap: () => Navigator.push(context,
-                  MaterialPageRoute(builder: (_) => const ReportPage())),
+            Expanded(
+              child: _action3DCard(
+                icon: Icons.add_box_rounded,
+                label: "New Report",
+                color: primaryColor,
+                onTap: () => Navigator.push(context,
+                    MaterialPageRoute(builder: (_) => const ReportPage())),
+              ),
             ),
-            _action3DCard(
-              icon: Icons.analytics_rounded,
-              label: "Analytics",
-              color: Colors.blue.shade400,
-              onTap: () => Navigator.push(context,
-                  MaterialPageRoute(builder: (_) => const AnalyticsPage())),
+            SizedBox(width: 8),
+            Expanded(
+              child: _action3DCard(
+                icon: Icons.analytics_rounded,
+                label: "Analytics",
+                color: Colors.blue.shade400,
+                onTap: () => Navigator.push(context,
+                    MaterialPageRoute(builder: (_) => const AnalyticsPage())),
+              ),
             ),
           ]),
-          Row(children: [
-            _action3DCard(
-              icon: Icons.mic,
-              label: "Voice",
-              color: secondaryColor,
-              onTap: () => Navigator.push(context,
-                  MaterialPageRoute(builder: (_) => const VoiceReportPage())),
-            ),
-            _action3DCard(
-              icon: Icons.warning_amber_rounded,
-              label: "Alerts",
-              color: Colors.redAccent,
-              onTap: () => Navigator.push(context,
-                  MaterialPageRoute(builder: (_) => const AlertsPage())),
-            ),
-          ]),
+          Row(
+            children: [
+              Expanded(
+                child: _action3DCard(
+                  icon: Icons.mic,
+                  label: "Voice",
+                  color: secondaryColor,
+                  onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                          builder: (_) => const VoiceReportPage())),
+                ),
+              ),
+              SizedBox(width: 8),
+              Expanded(
+                child: _action3DCard(
+                  icon: Icons.warning_rounded,
+                  label: "Alerts",
+                  color: Colors.redAccent,
+                  onTap: () => Navigator.push(context,
+                      MaterialPageRoute(builder: (_) => const AlertsPage())),
+                ),
+              ),
+            ],
+          ),
 
-          // Welcome & Info section with positive tone
-          const SizedBox(height: 22),
-          Card(
-            color: backgroundColor2,
-            shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
-            elevation: 2,
-            margin: const EdgeInsets.only(bottom: 18),
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(21, 19, 21, 14),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Icon(Icons.local_hospital, color: secondaryColor, size: 31),
-                  const SizedBox(width: 15),
-                  Expanded(
-                    child: Column(
+          // Verification Card or Verified Card
+          // const SizedBox(height: 10),
+          session.isVerified
+              ? Card(
+                  color: Colors.green[50],
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(18)),
+                  elevation: 2,
+                  child: ListTile(
+                    leading: CircleAvatar(
+                        backgroundColor: Colors.deepPurple,
+                        child: Icon(Icons.verified, color: Colors.white)),
+                    title: Text("Dr. Demo User"),
+                    subtitle: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+                        Text("Status: VERIFIED",
+                            style: TextStyle(
+                                color: Color.fromARGB(255, 36, 151, 40),
+                                fontWeight: FontWeight.bold)),
+                        Text("Type: DOCTOR REGISTRATION"),
                         Text(
-                          "Join the Health Revolution",
-                          style: GoogleFonts.montserrat(
-                            color: secondaryColor,
-                            fontWeight: FontWeight.w700,
-                            fontSize: 15,
-                          ),
-                        ),
-                        const SizedBox(height: 7),
-                        Text(
-                          "Your reports power national surveillance, early response, and a healthier society.",
-                          style: TextStyle(
-                              color: Colors.grey[800],
-                              fontWeight: FontWeight.w500,
-                              fontSize: 13.3),
-                        ),
+                            "Reg. No: ${session.registrationNo} | Council: ${session.councilName}"),
                       ],
                     ),
                   ),
-                ],
-              ),
-            ),
+                )
+              : _action3DCard(
+                  icon: Icons.verified_rounded,
+                  label: "Verify Yourself",
+                  color: Colors.deepPurple,
+                  onTap: () async {
+                    await Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (_) => SelectCredentialIssuerPage()));
+                    // Always call setState after navigation to update UI
+                    setState(() {});
+                  },
+                ),
+          SizedBox(
+            height: 12,
           ),
+          // Welcome & Info card, greeting card etc (if you want)
           Card(
             color: Colors.white,
             elevation: 8,
@@ -223,7 +246,7 @@ class _HomePageState extends State<HomePage> {
                         Text(
                           "Thanks for being part of the Swasth One movement. Every action you take inspires healthier communities.",
                           style: TextStyle(
-                              color: Colors.grey[800],
+                              // color: Colors.grey[800],
                               fontSize: 13.2,
                               fontWeight: FontWeight.w500),
                         ),
@@ -236,14 +259,6 @@ class _HomePageState extends State<HomePage> {
           ),
         ],
       ),
-      // floatingActionButton: FloatingActionButton.extended(
-      //   backgroundColor: primaryColor,
-      //   icon: const Icon(Icons.add_circle, color: Colors.white, size: 28),
-      //   label: const Text("Report",
-      //       style: TextStyle(color: Colors.white, fontWeight: FontWeight.w600)),
-      //   onPressed: () => Navigator.push(
-      //       context, MaterialPageRoute(builder: (_) => const ReportPage())),
-      // ),
     );
   }
 
@@ -283,12 +298,10 @@ class _HomePageState extends State<HomePage> {
                   Text(
                     card['title']!,
                     maxLines: 2,
-                    // Don't set overflow, let it wrap gracefully
                     style: GoogleFonts.montserrat(
                       color: secondaryColor,
                       fontWeight: FontWeight.bold,
-                      fontSize:
-                          18, // slightly smaller for clarity, adjust as needed
+                      fontSize: 18,
                       height: 1.15,
                       letterSpacing: 0.2,
                     ),
@@ -319,50 +332,43 @@ class _HomePageState extends State<HomePage> {
     required Color color,
     required void Function() onTap,
   }) {
-    return Expanded(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
-        child: GestureDetector(
-          onTap: onTap,
-          child: Container(
-            decoration: BoxDecoration(
-              color: Colors.grey[200],
-              borderRadius: BorderRadius.circular(17),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.grey[350]!,
-                  // blurRadius: 13,
-                  // spreadRadius: 4,
-                  offset: Offset(0, 1),
-                ),
-                BoxShadow(
-                  color: Colors.grey[350]!,
-                  // blurRadius: 1,
-                  spreadRadius: -3,
-                  offset: Offset(0, 6),
-                ),
-              ],
-            ),
-            height: 86,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(icon, size: 32, color: color),
-                const SizedBox(height: 8),
-                Text(label,
-                    style: GoogleFonts.montserrat(
-                        fontSize: 14,
-                        fontWeight: FontWeight.bold,
-                        color: secondaryColor)),
-              ],
-            ),
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+      child: GestureDetector(
+        onTap: onTap,
+        child: Container(
+          decoration: BoxDecoration(
+            color: Colors.grey[200],
+            borderRadius: BorderRadius.circular(17),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.grey[350]!,
+                offset: Offset(0, 1),
+              ),
+              BoxShadow(
+                color: Colors.grey[350]!,
+                spreadRadius: -3,
+                offset: Offset(0, 6),
+              ),
+            ],
+          ),
+          height: 86,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(icon, size: 32, color: color),
+              const SizedBox(height: 8),
+              Text(label,
+                  style: GoogleFonts.montserrat(
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold,
+                      color: secondaryColor)),
+            ],
           ),
         ),
       ),
     );
   }
-
-// Helpers below:
 
   String _dynamicGreeting() {
     final hour = DateTime.now().hour;

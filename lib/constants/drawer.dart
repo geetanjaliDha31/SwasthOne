@@ -2,6 +2,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:swasthone/constants/app_session.dart';
 import 'package:swasthone/constants/colors.dart';
 
 class AppDrawer extends StatelessWidget {
@@ -56,6 +57,9 @@ class AppDrawer extends StatelessWidget {
             _drawerItem(Icons.filter_list, 'Filter Reports', '/filter-reports'),
             _drawerItem(Icons.history, 'My Reports History', '/history'),
             _drawerItem(Icons.person, 'Profile', '/profile'),
+            AppSession.instance.isVerified
+                ? _drawerItem(Icons.verified_rounded, 'Verified', '/home')
+                : _drawerItem(Icons.verified_rounded, 'Verify', '/verify'),
           ],
         ),
       ),
